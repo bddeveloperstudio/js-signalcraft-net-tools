@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS SignalCraft — VoIP / Video / VPN Quality Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="brand-wrap">
+      <a href="index.html" class="logo-mark">SC</a>
+      <span class="brand-title">JS SignalCraft</span>
+      <span class="ver-badge">v2.1.0 &bull; Quality Analyzer</span>
+    </div>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-outline">&larr; Home</a>
+      <a href="privacy.html" class="btn-outline">Privacy</a>
+      <a href="terms.html" class="btn-outline">Terms</a>
+      <a href="owner.html" class="btn-outline">Owner</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div style="margin-bottom:16px;">
+      <h1 style="font-size:clamp(1.5rem,3vw,2.2rem);">VoIP / Video / VPN Quality Analyzer</h1>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">
+        Real-time diagnostics for network quality &mdash; latency, packet loss, jitter monitoring
+      </p>
+    </div>
+
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+      <div class="panel">
+        <h3>Inputs</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:0.86rem;">
+          <label>
+            <span style="color:var(--text-muted);display:block;margin-bottom:4px;">Latency (ms)</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" id="latInput" step="1" min="1" max="1000" value="42" class="input-box" />
+              <span style="color:var(--text-muted);">ms</span>
+            </div>
+          </label>
+          <label>
+            <span style="color:var(--text-muted);display:block;margin-bottom:4px;">Packet Loss (%)</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" id="lossInput" step="0.1" min="0" max="50" value="1.2" class="input-box" />
+              <span style="color:var(--text-muted);">%</span>
+            </div>
+          </label>
+          <label>
+            <span style="color:var(--text-muted);display:block;margin-bottom:4px;">Jitter (ms)</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" id="jitInput" step="0.5" min="0" max="300" value="8" class="input-box" />
+              <span style="color:var(--text-muted);">ms</span>
+            </div>
+          </label>
+
+          <div style="display:flex;gap:8px;margin-top:4px;">
+            <button type="button" id="runVoipBtn" class="btn-emerald" style="flex:1;justify-content:center;">&#9654; Run Analysis</button>
+            <button type="button" id="resetVoipBtn" class="btn-outline">Reset</button>
+          </div>
+
+          <div style="font-size:0.76rem;color:var(--text-muted);">
+            Sampling: 5s interval &bull; <span style="color:#6ee7b7;">Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="text-align:center;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:700;color:var(--cyan);">&#128222; VoIP Call</div>
+        <div id="voipScore" style="font-size:2.6rem;font-weight:800;color:#6ee7b7;margin:10px 0;">87</div>
+        <div>
+          <span id="voipBadge" class="tag-green">&bull; GOOD</span>
+          <div id="voipSub" style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">MOS: 4.2 &bull; Clear</div>
+        </div>
+      </div>
+
+      <div class="panel" style="text-align:center;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:700;color:#fcd34d;">&#127909; Live Video</div>
+        <div id="videoScore" style="font-size:2.6rem;font-weight:800;color:#fcd34d;margin:10px 0;">68</div>
+        <div>
+          <span id="videoBadge" style="background:rgba(245,158,11,0.16);color:#fcd34d;border:1px solid rgba(245,158,11,0.4);padding:3px 10px;border-radius:6px;font-size:0.78rem;font-weight:600;">&bull; FAIR</span>
+          <div id="videoSub" style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">FPS: 28 &bull; Bitrate: 2.4 Mbps</div>
+        </div>
+      </div>
+
+      <div class="panel" style="text-align:center;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:700;color:#6ee7b7;">&#128737; VPN Tunnel Stability</div>
+        <div id="vpnScore" style="font-size:2.6rem;font-weight:800;color:#6ee7b7;margin:10px 0;">92</div>
+        <div>
+          <span id="vpnBadge" class="tag-green">&bull; EXCELLENT</span>
+          <div id="vpnSub" style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">Uptime: 99.9% &bull; Loss: 0.1%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" style="margin-top:16px;">
+      <h3>&#128295; Fix Suggestions</h3>
+      <ul id="fixList" style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:0.88rem;line-height:1.5;margin-bottom:14px;"></ul>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1px solid var(--border-subtle);">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span style="font-size:0.85rem;color:var(--text-muted);">Overall Status:</span>
+          <span id="overallStatusTag" class="tag-green" style="padding:5px 12px;">GOOD &mdash; VoIP call is stable for use</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="lastMeasuredText" style="font-size:0.78rem;color:var(--text-muted);margin-right:4px;">Last measured: ready</span>
+          <button type="button" id="exportVoipCsvBtn" class="btn-outline">&#8681; Export CSV</button>
+          <button type="button" id="refreshVoipBtn" class="btn-emerald">&#8635; Refresh Now</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>JS SignalCraft &bull; Owner: Zakir (Bangladesh) &bull; <a href="privacy.html">Privacy</a> &bull; <a href="terms.html">Terms</a> &bull; <a href="owner.html">Owner</a></div>
+    <div>Thresholds: Latency &lt;50ms &bull; Loss &lt;1% &bull; Jitter &lt;10ms</div>
+  </footer>
+
+  <script src="voip-quality.js"></script>
+</body>
+</html>
