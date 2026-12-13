@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS SignalCraft — Network Diagnostics &amp; Optimization</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="brand-wrap">
+      <a href="index.html" class="logo-mark">SC</a>
+      <span class="brand-title">JS SignalCraft</span>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="#core-tools">Tools</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="owner.html">Owner</a>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" id="refreshOverviewBtn" class="btn-outline">Refresh Signal</button>
+      <a href="wifi-analyzer.html" class="btn-emerald">New Scan</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <h1><span class="accent-green">SignalCraft:</span><br />Network Diagnostics &amp; Optimization</h1>
+        <p>Real-time analysis for WiFi, PoE, VoIP, and QoS. Diagnose, optimize, and prioritize your network with precision.</p>
+        <div class="hero-cta">
+          <a href="wifi-analyzer.html" class="btn-emerald">Launch Dashboard &rarr;</a>
+          <a href="privacy.html" class="btn-dark">Privacy &amp; Terms</a>
+        </div>
+      </div>
+
+      <aside class="signal-card">
+        <div class="signal-header">
+          <span>Live Signal Overview</span>
+          <span id="liveSignalMeta">RSSI: -62 dBm &bull; SNR: 28 dB</span>
+        </div>
+        <svg id="homeSparkSvg" viewBox="0 0 320 90" class="spark-svg">
+          <polyline id="homeSparkLine" fill="none" stroke="#10b981" stroke-width="3"
+            points="10,70 65,62 115,65 175,40 230,34 305,16" />
+        </svg>
+        <div class="signal-status">
+          <span id="liveSignalBadge">&#10003; Healthy &bull; Stable</span>
+          <span id="liveSampleTime" style="font-size:0.76rem;opacity:0.85;">Sample #1</span>
+        </div>
+      </aside>
+    </section>
+
+    <div class="section-divider"><span>Core Tools</span></div>
+
+    <section id="core-tools" class="tools-grid">
+      <a href="wifi-analyzer.html" class="tool-card">
+        <div class="tool-icon">&#128246;</div>
+        <div class="tool-body">
+          <h2>WiFi Channel RSSI<br />SNR Overlap Analyzer</h2>
+          <p>Scan channels, measure RSSI/SNR, detect overlap &amp; interference across 2.4/5/6 GHz bands.</p>
+          <div class="tags">
+            <span class="tag-cyan">WiFi 6/6E/7</span>
+            <span class="tag-green">Real-time</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="poe-calculator.html" class="tool-card">
+        <div class="tool-icon">&#9889;</div>
+        <div class="tool-body">
+          <h2>PoE Power Budget<br />Cable Loss Calculator</h2>
+          <p>Calculate PoE power budget, cable loss, voltage drop, and max run length for compliant deployments.</p>
+          <div class="tags">
+            <span class="tag-green">802.3bt/af/at</span>
+            <span class="tag-cyan">Copper/Fiber</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="voip-quality.html" class="tool-card">
+        <div class="tool-icon">&#128222;</div>
+        <div class="tool-body">
+          <h2>Latency Packet Loss Jitter<br />VoIP Quality Analyzer</h2>
+          <p>Analyze latency, packet loss, jitter, and MOS score to ensure clear VoIP call quality.</p>
+          <div class="tags">
+            <span class="tag-green">MOS Score</span>
+            <span class="tag-cyan">QoS</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="bufferbloat.html" class="tool-card">
+        <div class="tool-icon">&#128202;</div>
+        <div class="tool-body">
+          <h2>Bufferbloat Queue QoS DSCP<br />Prioritizer</h2>
+          <p>Detect bufferbloat, test queue performance, and configure DSCP prioritization for QoS.</p>
+          <div class="tags">
+            <span class="tag-cyan">SQM/fq_codel</span>
+            <span class="tag-green">Prioritize</span>
+          </div>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      &copy; 2026 JS SignalCraft &bull; Owner: Zakir (Bangladesh) &bull;
+      <a href="privacy.html">Privacy Policy</a> &bull;
+      <a href="terms.html">Terms</a> &bull;
+      <a href="owner.html">Owner Info</a>
+    </div>
+    <div><span class="dot-green"></span> All Systems Operational</div>
+  </footer>
+
+  <script src="home.js"></script>
+</body>
+</html>
